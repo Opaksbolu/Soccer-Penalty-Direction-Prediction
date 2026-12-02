@@ -70,4 +70,73 @@ Results are saved under `results/metrics/professor_comparison_v2/`. Open `compar
 
 The original experiment and the comparison each have their own output folder. Add `--resume` to the **same command and output folder** after an interrupted training run.
 
+<<<<<<< HEAD
 For experiment details, checkpoint use, and reporting notes, see [FINAL_PROJECT_GUIDE.md](FINAL_PROJECT_GUIDE.md).
+=======
+Copy a deployable checkpoint for the desired horizon from the GPU machine to the local machine, for example with `scp` or removable storage. The raw input clip must **already end at that horizon before ball contact**; the command uses its last 16 frames. The tool cannot verify this timing from an arbitrary video.
+
+To make an uncropped clip from an indexed dataset video, run:
+
+```bash
+python -m src.data.trim --kick-id 3-9 --horizon 0.2 \
+  --output data/processed/demo_3-9_0.2.mp4
+```
+
+```bash
+python -m src.predict --video path/to/precontact.mov \
+  --checkpoint path/to/final_0.2.pt --horizon 0.2 --device cpu
+```
+
+The CPU path uses YOLOv8n to find the kicker. Its weights may need to be downloaded once or copied locally; pass `--detector-weights path/to/yolov8n.pt` if needed. If multiple people cannot be distinguished reliably, the command errors and accepts `--kicker-box CX CY W H` in source-video pixels. A binary checkpoint returns only left/right probabilities. A future three-class checkpoint will return all three.
+
+Run local checks with `pytest -q`. The tests cover contact-safe frame selection, edge crops, batch reruns, grouped splits, epoch resume, and CPU checkpoint inference without requiring the full data archive.
+
+## Current limitations
+
+- The contact-audit sheet is for human verification; the code cannot certify label semantics from video automatically.
+- One center kick is insufficient for credible three-class training or cross-validation. The released data supports exploratory left/right experiments only.
+- Automatic kicker selection requires an available YOLO weight file and can fail on crowded or ball-obscured footage. The explicit box option is the fallback.
+- End-to-end CPU latency and GPU training metrics must be measured on their intended machines; the local development environment is not a substitute for the NVIDIA run.
+
+---
+
+## Professor-requested single-frame comparison (integrated November 2026)
+
+See **[FINAL_PROJECT_GUIDE.md](FINAL_PROJECT_GUIDE.md)** for installation, verification,
+reproducible paired five-fold comparison commands, resume instructions, and research caveats.
+The new command is `python -m src.compare_single_frame --device mps --epochs 15 --batch-size 4`.
+It compares a frozen pretrained MobileNetV3-Small + GRU with a frozen pretrained
+MobileNetV3-Small single-frame linear classifier at 1.0s, 0.5s and 0.2s.
+The binary left/right experiment excludes center kicks; no new scores are asserted until training runs.\n\n<!-- FINAL SUBMISSION LINKS START -->
+
+## Final Project Submission
+
+### Project Presentation
+
+- [Recorded Presentation (3 minutes)](https://youtu.be/Gf7ZuhL49LA)
+- [Live Model Demonstration (1 minute)](https://youtu.be/NN8qA3KNZOg)
+- [Google Slides Presentation](https://docs.google.com/presentation/d/18JuV-VKLehvmJ0vfKho43v5gNoHzmJAGzuHSjDGsyYY/edit?usp=sharing)
+
+### Final Report
+
+- [Final Report (PDF)](docs/final_report/Soccer_Penalty_Final_Report.pdf)
+- [Final Report (Word)](docs/final_report/Soccer_Penalty_Final_Report.docx)
+
+### Presentation File
+
+- [PowerPoint Presentation](docs/presentation/Soccer_Penalty_Final_Presentation.pptx)
+
+### Experimental Results
+
+- [Final Results Summary](docs/final_results/FINAL_RESULTS.md)
+- [Model Comparison CSV](docs/final_results/comparison.csv)
+- [Experimental Configuration](docs/final_results/run_config.json)
+
+### Team Members
+
+- Abdul-Azeem Opakunle
+- Zackary Butz
+
+<!-- FINAL SUBMISSION LINKS END -->
+\n
+>>>>>>> df95814 (Finalize semester project presentation and report)
