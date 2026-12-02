@@ -70,9 +70,7 @@ Results are saved under `results/metrics/professor_comparison_v2/`. Open `compar
 
 The original experiment and the comparison each have their own output folder. Add `--resume` to the **same command and output folder** after an interrupted training run.
 
-<<<<<<< HEAD
 For experiment details, checkpoint use, and reporting notes, see [FINAL_PROJECT_GUIDE.md](FINAL_PROJECT_GUIDE.md).
-=======
 Copy a deployable checkpoint for the desired horizon from the GPU machine to the local machine, for example with `scp` or removable storage. The raw input clip must **already end at that horizon before ball contact**; the command uses its last 16 frames. The tool cannot verify this timing from an arbitrary video.
 
 To make an uncropped clip from an indexed dataset video, run:
@@ -107,7 +105,9 @@ reproducible paired five-fold comparison commands, resume instructions, and rese
 The new command is `python -m src.compare_single_frame --device mps --epochs 15 --batch-size 4`.
 It compares a frozen pretrained MobileNetV3-Small + GRU with a frozen pretrained
 MobileNetV3-Small single-frame linear classifier at 1.0s, 0.5s and 0.2s.
-The binary left/right experiment excludes center kicks; no new scores are asserted until training runs.\n\n<!-- FINAL SUBMISSION LINKS START -->
+The binary left/right experiment excludes center kicks; no new scores are asserted until training runs.
+
+<!-- FINAL SUBMISSION LINKS START -->
 
 ## Final Project Submission
 
@@ -138,5 +138,3 @@ The binary left/right experiment excludes center kicks; no new scores are assert
 - Zackary Butz
 
 <!-- FINAL SUBMISSION LINKS END -->
-\n
->>>>>>> df95814 (Finalize semester project presentation and report)
